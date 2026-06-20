@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عيد ميلاد فرحة ❤️</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', 'Tahoma', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #18001f, #42103b, #5f1d56);
+            color: white;
+            overflow-x: hidden;
+            min-height: 100vh;
+            padding: 10px;
+        }
+
+        /* ===== الهيدر ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px 15px;
+            position: relative;
+            text-align: center;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle, #ff7eb644 0%, transparent 60%);
+            filter: blur(40px);
+        }
+
+        .left {
+            z-index: 2;
+            width: 100%;
+            max-width: 100%;
+        }
+
+        h1 {
+            font-size: 38px;
+            color: #fff;
+            text-shadow: 0 0 20px #ff91c9;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            margin-bottom: 30px;
+            color: #ffd6e9;
+        }
+
+        .countdown {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .box {
+            width: 70px;
+            height: 70px;
+            background: #240018;
+            border: 2px solid #ff80c0;
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 15px #ff66b6;
+        }
+
+        .box span {
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        .box p {
+            font-size: 11px;
+            margin-top: 4px;
+            color: #ffb3d9;
+        }
+
+        .right {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            z-index: 2;
+            margin-top: 30px;
+            width: 100%;
+        }
+
+        .right img {
+            width: 100px;
+            height: 120px;
+            object-fit: cover;
+            border: 4px solid #ffd2e7;
+            border-radius: 12px;
+            box-shadow: 0 0 20px #ff95cb;
+            transition: 0.3s;
+        }
+
+        /* ===== المعرض ===== */
+        .gallery {
+            padding: 40px 10px;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 20px;
+            margin: 10px 0;
+        }
+
+        .gallery h2 {
+            font-size: 28px;
+            margin-bottom: 25px;
+            text-shadow: 0 0 20px #ff91c9;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            max-width: 100%;
+            margin: 0 auto;
+        }
+
+        .gallery-grid img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 16px;
+            border: 3px solid #ff9acb;
+            box-shadow: 0 0 15px #ff78bd;
+            transition: 0.3s;
+        }
+
+        /* ===== رسائل الحب ===== */
+        .messages-section {
+            padding: 40px 10px;
+            background: rgba(0, 0, 0, 0.15);
+            border-radius: 20px;
+            margin: 10px 0;
+        }
+
+        .messages-section h2 {
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 25px;
+            text-shadow: 0 0 20px #ff91c9;
+        }
+
+        .messages-grid {
+            max-width: 100%;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        .msg-card {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(10px);
+            border: 2px solid #ff8bc5;
+            border-radius: 16px;
+            padding: 16px;
+            font-size: 16px;
+            line-height: 1.8;
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .msg-card .heart {
+            color: #ff66b6;
+            font-size: 24px;
+        }
+
+        /* ===== الرسالة الطويلة ===== */
+        .message {
+            padding: 40px 10px;
+            display: flex;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 20px;
+            margin: 10px 0;
+        }
+
+        .message-box {
+            max-width: 100%;
+            padding: 25px 18px;
+            border: 2px solid #ff8bc5;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            line-height: 2;
+            font-size: 17px;
+            text-align: center;
+            width: 100%;
+        }
+
+        .message-box .special-name {
+            color: #ff91c9;
+            font-size: 24px;
+            font-weight: bold;
+            text-shadow: 0 0 20px #ff66b6;
+        }
+
+        /* ===== الأرقام ===== */
+        .stats-section {
+            padding: 40px 10px;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 20px;
+            margin: 10px 0;
+        }
+
+        .stats-section h2 {
+            font-size: 28px;
+            margin-bottom: 25px;
+            text-shadow: 0 0 20px #ff91c9;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            max-width: 100%;
+            margin: 0 auto;
+        }
+
+        .stat-item {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(10px);
+            border: 2px solid #ff8bc5;
+            border-radius: 16px;
+            padding: 18px 12px;
+            transition: 0.3s;
+        }
+
+        .stat-item .stat-number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #ff91c9;
+            display: block;
+            text-shadow: 0 0 20px #ff66b6;
+        }
+
+        .stat-item .stat-label {
+            font-size: 14px;
+            color: #ffd6e9;
+            margin-top: 6px;
+            display: block;
+        }
+
+        /* ===== الفوتر ===== */
+        .footer {
+            padding: 25px 10px;
+            text-align: center;
+            font-size: 18px;
+            color: #ffb3d9;
+            border-top: 2px solid #ff8bc544;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+            margin: 10px 0;
+        }
+
+        /* ===== تحسينات إضافية للتليفون ===== */
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 30px;
+            }
+            .subtitle {
+                font-size: 15px;
+            }
+            .box {
+                width: 60px;
+                height: 60px;
+            }
+            .box span {
+                font-size: 20px;
+            }
+            .box p {
+                font-size: 10px;
+            }
+            .right img {
+                width: 80px;
+                height: 100px;
+            }
+            .gallery-grid img {
+                height: 150px;
+            }
+            .message-box {
+                font-size: 15px;
+                padding: 18px 14px;
+            }
+            .stat-item .stat-number {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===== الهيدر ===== -->
+    <section class="hero">
+
+        <div class="left">
+            <h1>🎂فروحتييي</h1>
+            <div class="subtitle">✨ كل ثانية بتقربني من اليوم المميز ✨</div>
+
+            <div class="countdown">
+                <div class="box">
+                    <span id="days">0</span>
+                    <p>يوم</p>
+                </div>
+                <div class="box">
+                    <span id="hours">0</span>
+                    <p>ساعة</p>
+                </div>
+                <div class="box">
+                    <span id="minutes">0</span>
+                    <p>دقيقة</p>
+                </div>
+                <div class="box">
+                    <span id="seconds">0</span>
+                    <p>ثانية</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="right">
+            <img src="https://i.imgur.com/OQsu3VI.jpeg" alt="صورة 1" loading="lazy">
+            <img src="https://i.imgur.com/7wHO2P8.png" alt="صورة 2" loading="lazy">
+            <img src="https://i.imgur.com/0KLlDFc.jpeg" alt="صورة 3" loading="lazy">
+        </div>
+
+    </section>
+
+    <!-- ===== المعرض ===== -->
+    <section class="gallery">
+        <h2>📸 ذكرياتنا الجميلة</h2>
+        <div class="gallery-grid">
+            <img src="https://i.imgur.com/OQsu3VI.jpeg" alt="ذكرى 1" loading="lazy">
+            <img src="https://i.imgur.com/7wHO2P8.png" alt="ذكرى 2" loading="lazy">
+            <img src="https://i.imgur.com/0KLlDFc.jpeg" alt="ذكرى 3" loading="lazy">
+            <img src="https://i.imgur.com/K8ktbn1.jpeg" alt="ذكرى 4" loading="lazy">
+            <img src="https://i.imgur.com/OHuxLSh.jpeg" alt="ذكرى 5" loading="lazy">
+            <img src="https://i.imgur.com/kdwL1jz.jpeg" alt="ذكرى 6" loading="lazy">
+            <img src="https://i.imgur.com/lQJJZ1O.jpeg" alt="ذكرى 7" loading="lazy">
+        </div>
+    </section>
+
+    <!-- ===== رسائل الحب ===== -->
+    <section class="messages-section">
+        <h2>💌 رسائل من قلبي ليكي</h2>
+        <div class="messages-grid">
+            <div class="msg-card">
+                <div class="heart">❤️</div>
+                <p>شكراً انك موجودة في حياتي.</p>
+            </div>
+            <div class="msg-card">
+                <div class="heart">❤️</div>
+                <p>كل يوم معاك أحسن من اللي قبله.</p>
+            </div>
+            <div class="msg-card">
+                <div class="heart">❤️</div>
+                <p>وجودك جنبي هو أغلى حاجة.</p>
+            </div>
+            <div class="msg-card">
+                <div class="heart">🎯</div>
+                <p>9/7/2026 مش مجرد عيد ميلاد، ده يوم مميز عشان انتي فيه.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== الرسالة الطويلة ===== -->
+    <section class="message">
+        <div class="message-box">
+            <div class="special-name">🌹 فرحتي ❤️</div>
+            <br>
+            كل سنة وإنتِ الفرحة اللي دخلت حياتي من غير ما أستأذن، وغيّرت فيها حاجات كتير للأحسن.
+            <br><br>
+            وجودك مش مجرد لحظة حلوة، ده حاجة ثابتة بتخلّي الأيام أهدى وأجمل.
+            <br><br>
+            وإن شاء الله نكمل سوا، خطوة بخطوة، لحد آخر الطريق اللي يخلّينا دايمًا جنب بعض.
+            <br><br>
+            ربنا يخليكي ليا ويكتب لنا الخير دايمًا ❤️
+        </div>
+    </section>
+
+    <!-- ===== الأرقام ===== -->
+    <section class="stats-section">
+        
+        <div class="stats-grid">
+            
+            <div class="stat-item">
+                <span class="stat-number">♾️</span>
+                <span class="stat-label">حبي ليكي لا ينتهي</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== الفوتر ===== -->
+    <div class="footer">
+        ❤️ مكتوبلك يا فرحة ❤️
+    </div>
+
+    <!-- ===== جافا سكريبت ===== -->
+    <script>
+        const targetDate = new Date("July 9, 2026 00:00:00").getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            if (distance <= 0) {
+                document.querySelector('.countdown').innerHTML = `
+                    <div class="box" style="width:100%; grid-column:span 4;">
+                        <span style="font-size:22px;">🎉 عيد ميلاد سعيد يا فرحة! 🎉</span>
+                    </div>
+                `;
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerHTML = String(days).padStart(2, '0');
+            document.getElementById("hours").innerHTML = String(hours).padStart(2, '0');
+            document.getElementById("minutes").innerHTML = String(minutes).padStart(2, '0');
+            document.getElementById("seconds").innerHTML = String(seconds).padStart(2, '0');
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+    </script>
+
+</body>
+</html>
